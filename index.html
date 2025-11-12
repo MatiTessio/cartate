@@ -5,66 +5,248 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Carta - TEPOPE</title>
   <style>
-    :root{
+    :root {
       --bordo: #6b0f16;
       --bg: #fff6f7;
       --text: #2a2a2a;
       --muted: #6b6b6b;
     }
-    body{
-      margin:0;
+
+    body {
+      margin: 0;
       font-family: "Helvetica Neue", Arial, sans-serif;
       background: linear-gradient(180deg, #fff 0%, var(--bg) 100%);
-      color:var(--text);
-      padding:20px;
+      color: var(--text);
+      padding: 16px;
     }
+
     .menu {
-      max-width:900px;
-      margin:0 auto;
-      border:6px solid var(--bordo);
-      border-radius:10px;
+      max-width: 900px;
+      margin: 0 auto;
+      border: 6px solid var(--bordo);
+      border-radius: 10px;
       background: white;
-      overflow:hidden;
-      box-shadow: 0 8px 30px rgba(107,15,22,0.12);
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(107, 15, 22, 0.12);
     }
-    header{
-      background:var(--bordo);
-      color:white;
-      padding:22px 28px;
+
+    header {
+      background: var(--bordo);
+      color: white;
+      padding: 22px 28px;
+      text-align: center;
     }
-    header h1{margin:0;font-size:2rem;letter-spacing:1px}
-    header p{margin:6px 0 0;font-size:.95rem;opacity:.95}
-    .content{display:grid;grid-template-columns:1fr 340px;gap:0}
-    @media (max-width:860px){ .content{grid-template-columns:1fr} }
-    .left{padding:18px 22px}
-    .right{
-      background:linear-gradient(180deg,#fff 0%,#fff8f9 100%);
-      border-left:6px solid rgba(107,15,22,0.04);
-      padding:18px;
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      letter-spacing: 1px;
     }
-    .burger{
-      display:flex;
-      gap:14px;
-      padding:12px 8px;
-      border-bottom:1px dashed #eee;
-      align-items:center;
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 1rem;
+      opacity: .95;
     }
-    .burger:last-child{border-bottom:0}
-    .thumb{
-      width:120px;height:90px;border-radius:8px;overflow:hidden;flex:0 0 120px;border:2px solid #fff;
-      box-shadow:0 6px 18px rgba(0,0,0,0.06);
+
+    .content {
+      display: grid;
+      grid-template-columns: 1fr 340px;
     }
-    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-    .info h3{margin:0;color:var(--bordo);font-size:1.05rem}
-    .info p{margin:6px 0 0;font-size:.93rem;color:var(--muted)}
-    .price{margin-left:auto;text-align:right;min-width:90px}
-    .price strong{display:block;color:var(--bordo);font-size:1.05rem}
-    .note{font-size:.9rem;color:var(--muted);margin-top:10px}
-    .sep{height:1px;background:linear-gradient(90deg,transparent,rgba(0,0,0,0.06),transparent);margin:8px 0}
-    .btn-reserve{display:inline-block;margin-top:12px;background:var(--bordo);color:white;padding:8px 12px;border-radius:6px;text-decoration:none}
-    footer{padding:12px 18px;background:#fff8f9;border-top:1px solid rgba(107,15,22,0.03)}
-    .side-title{font-weight:700;color:var(--bordo);margin-bottom:8px}
-    .side-item{font-size:.95rem;margin:8px 0;color:var(--muted)}
+
+    .left {
+      padding: 18px 22px;
+    }
+
+    .right {
+      background: linear-gradient(180deg, #fff 0%, #fff8f9 100%);
+      border-left: 6px solid rgba(107, 15, 22, 0.04);
+      padding: 18px;
+    }
+
+    .burger {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 8px;
+      border-bottom: 1px dashed #eee;
+    }
+
+    .burger:last-child {
+      border-bottom: 0;
+    }
+
+    .thumb {
+      width: 120px;
+      height: 90px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #fff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .info h3 {
+      margin: 0;
+      color: var(--bordo);
+      font-size: 1.05rem;
+    }
+
+    .info p {
+      margin: 6px 0 0;
+      font-size: .93rem;
+      color: var(--muted);
+    }
+
+    .price {
+      margin-left: auto;
+      text-align: right;
+      min-width: 90px;
+    }
+
+    .price strong {
+      display: block;
+      color: var(--bordo);
+      font-size: 1.05rem;
+    }
+
+    .note {
+      font-size: .9rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .sep {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.06), transparent);
+      margin: 8px 0;
+    }
+
+    .btn-reserve {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--bordo);
+      color: white;
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 12px 18px;
+      background: #fff8f9;
+      border-top: 1px solid rgba(107, 15, 22, 0.03);
+    }
+
+    footer div {
+      text-align: center;
+      font-size: .95rem;
+      color: #6b6b6b;
+    }
+
+    .side-title {
+      font-weight: 700;
+      color: var(--bordo);
+      margin-bottom: 8px;
+    }
+
+    .side-item {
+      font-size: .95rem;
+      margin: 8px 0;
+      color: var(--muted);
+    }
+
+    /* -------------------- MOBILE ADAPTATION -------------------- */
+    @media (max-width: 860px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .right {
+        border-left: none;
+        border-top: 6px solid rgba(107, 15, 22, 0.04);
+        text-align: center;
+      }
+
+      .burger {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .thumb {
+        width: 100%;
+        height: 200px;
+        border-radius: 10px;
+      }
+
+      .info h3 {
+        font-size: 1.2rem;
+        margin-top: 6px;
+      }
+
+      .info p {
+        font-size: 1rem;
+        line-height: 1.4;
+      }
+
+      .price {
+        text-align: left;
+        margin-top: 8px;
+      }
+
+      .btn-reserve {
+        width: 100%;
+        margin-top: 16px;
+      }
+
+      header h1 {
+        font-size: 1.8rem;
+      }
+
+      header p {
+        font-size: .95rem;
+      }
+
+      .left {
+        padding: 14px;
+      }
+
+      .right {
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+
+      header h1 {
+        font-size: 1.6rem;
+      }
+
+      .thumb {
+        height: 170px;
+      }
+
+      .info h3 {
+        font-size: 1.1rem;
+      }
+
+      .info p, .side-item {
+        font-size: .95rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -76,18 +258,14 @@
 
     <div class="content">
       <div class="left">
-        <!-- 1 La TEPOPE -->
         <div class="burger" id="tepope">
           <div class="thumb">
-            <!-- imagen dinámica: doble burger con panceta y cheddar -->
             <img src="tepope.jpg" alt="Hamburguesa La TEPOPE">
           </div>
           <div class="info">
             <h3>La TEPOPE</h3>
-            <p>
-              Doble carne de 120g, cheddar, panceta crocante, cebolla caramelizada,
-              pan de papa. Incluye porción de papas.
-            </p>
+            <p>Doble carne de 120g, cheddar, panceta crocante, cebolla caramelizada,
+              pan de papa. Incluye porción de papas.</p>
           </div>
           <div class="price">
             <strong>$12.000</strong>
@@ -95,17 +273,14 @@
           </div>
         </div>
 
-        <!-- 2 Clásica -->
         <div class="burger" id="clasica">
           <div class="thumb">
             <img src="clasica.jpg" alt="Hamburguesa Clásica">
           </div>
           <div class="info">
             <h3>Clásica</h3>
-            <p>
-              Una carne de 100g, lechuga fresca, tomate, huevo, queso y pan de papa.
-              Incluye porción de papas.
-            </p>
+            <p>Una carne de 100g, lechuga fresca, tomate, huevo, queso y pan de papa.
+              Incluye porción de papas.</p>
           </div>
           <div class="price">
             <strong>$8.000</strong>
@@ -113,17 +288,14 @@
           </div>
         </div>
 
-        <!-- 3 La Triplebacon -->
         <div class="burger" id="triplebacon">
           <div class="thumb">
             <img src="triplebacon.jpeg" alt="Hamburguesa Triplebacon">
           </div>
           <div class="info">
             <h3>La Triplebacon</h3>
-            <p>
-              Triple carne (120g cada una), cheddar, panceta abundante, pan de papa.
-              Incluye porción de papas.
-            </p>
+            <p>Triple carne (120g cada una), cheddar, panceta abundante, pan de papa.
+              Incluye porción de papas.</p>
           </div>
           <div class="price">
             <strong>$10.000</strong>
@@ -131,17 +303,14 @@
           </div>
         </div>
 
-        <!-- 4 La VeggieTepo (inventada) -->
         <div class="burger" id="veggie">
           <div class="thumb">
             <img src="vegana.jpg" alt="Hamburguesa VeggieTepo">
           </div>
           <div class="info">
             <h3>La VeggieTepo</h3>
-            <p>
-              Hamburguesa vegetal casera (garbanzo y quinoa), queso fresco,
-              rúcula, alioli ahumado y pan de papa. Incluye porción de papas.
-            </p>
+            <p>Hamburguesa vegetal casera (garbanzo y quinoa), queso fresco,
+              rúcula, alioli ahumado y pan de papa. Incluye porción de papas.</p>
           </div>
           <div class="price">
             <strong>$7.500</strong>
@@ -149,24 +318,20 @@
           </div>
         </div>
 
-        <!-- 5 La BBQ Master (inventada) -->
         <div class="burger" id="bbqmaster">
           <div class="thumb">
             <img src="bqq.jpg" alt="Hamburguesa BBQ Master">
           </div>
           <div class="info">
             <h3>La BBQ Master</h3>
-            <p>
-              Carne 150g con salsa BBQ casera, queso cheddar, aros de cebolla crocantes,
-              panceta y pan de papa. Incluye porción de papas.
-            </p>
+            <p>Carne 150g con salsa BBQ casera, queso cheddar, aros de cebolla crocantes,
+              panceta y pan de papa. Incluye porción de papas.</p>
           </div>
           <div class="price">
             <strong>$11.000</strong>
             <span class="note">Precio</span>
           </div>
         </div>
-
       </div>
 
       <aside class="right" aria-label="Información lateral">
@@ -188,14 +353,11 @@
         <div class="sep"></div>
 
         <a class="btn-reserve" href="#" onclick="alert('Reservas por WhatsApp o teléfono (simulado)')">Reservar mesa</a>
-
       </aside>
     </div>
 
     <footer>
-      <div style="text-align:center;font-size:.95rem;color:#6b6b6b">
-        TEPOPE • Calle Falsa 123 • Horario: 12:00 - 23:00
-      </div>
+      <div>TEPOPE • Calle Falsa 123 • Horario: 12:00 - 23:00</div>
     </footer>
   </div>
 </body>
